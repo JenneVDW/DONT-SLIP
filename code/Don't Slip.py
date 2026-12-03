@@ -22,7 +22,7 @@ os.chdir(os.path.join(base_path, "game_files"))
 saves_dir = os.path.join(base_path, "game_files", "saves")
 os.makedirs(saves_dir, exist_ok=True)
 delete_old_saves = False           
-all_scores = []
+all_scores: list[tuple[str, int]] = []
 
 pygame.init()                                           # opstart van pygame
 scherm = pygame.display.set_mode((800, 600))
@@ -111,7 +111,7 @@ while running:
                     file.write("0")
 
         blit_leaderboard = scherm.blit(img_leaderboard, leaderboard)      # aanmaak leaderboard
-        all_scores = []
+        all_scores.clear()
         for x in os.listdir(saves_dir):
             with open(os.path.join(saves_dir, x), "r") as file:
                 if x.startswith("."):
